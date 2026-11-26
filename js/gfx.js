@@ -145,7 +145,7 @@ void main(){
   // ---------- textures ----------
   const TEX = HW.TEX = {};
   const FILES = ['wall_tile', 'floor_tile', 'wall_brick', 'wall_factory', 'wall_block', 'wall_corr', 'wall_panel', 'wall_peel', 'wall_wood',
-    'floor_conc', 'floor_dirty', 'floor_asph', 'floor_mud', 'floor_lino', 'floor_carpet', 'grate', 'rust', 'metal_green', 'metal_sheet', 'ceil', 'wood', 'm_grader', 'm_carcass', 'm_body', 'm_barrel', 'm_shotgun', 'm_grinder', 'm_cage', 'm_scale', 'm_cart', 'm_cleaner'];
+    'floor_conc', 'floor_dirty', 'floor_asph', 'floor_mud', 'floor_lino', 'floor_carpet', 'grate', 'rust', 'metal_green', 'metal_sheet', 'ceil', 'wood', 'm_grader', 'm_carcass', 'm_body', 'm_barrel', 'm_shotgun', 'm_grinder', 'm_cage', 'm_scale', 'm_cart', 'm_cleaner', 'm_shrink'];
   function setup(t) { t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
   function canvasTex(w, h, fn) {
     const c = document.createElement('canvas'); c.width = w; c.height = h;

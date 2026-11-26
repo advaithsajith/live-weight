@@ -106,6 +106,9 @@
   #mask { display: none; background: #1a140c; -webkit-mask-image: radial-gradient(ellipse 25% 36% at 29% 50%, transparent 92%, #000 100%), radial-gradient(ellipse 25% 36% at 71% 50%, transparent 92%, #000 100%); -webkit-mask-composite: source-in; mask-image: radial-gradient(ellipse 25% 36% at 29% 50%, transparent 92%, #000 100%), radial-gradient(ellipse 25% 36% at 71% 50%, transparent 92%, #000 100%); mask-composite: intersect; opacity: 0.93; }
   #card { background: #000; } #card h2 { font-family: Impact, sans-serif; font-weight: normal; font-size: 4em; letter-spacing: 0.16em; margin: 0; color: #c8c2b0; } #card p { color: #8a1414; letter-spacing: 0.3em; font-size: 0.9em; }
   #choice .btn { font-size: 0.85em; letter-spacing: 0.14em; max-width: 44em; }
+  #nv { position: absolute; inset: 0; display: none; cursor: none; background: radial-gradient(ellipse at 50% 50%, rgba(40,255,90,0.8) 0, rgba(20,190,50,0.85) 55%, rgba(0,20,4,0.93) 100%), repeating-linear-gradient(to bottom, rgba(0,0,0,0.22) 0, rgba(0,0,0,0.22) 0.12em, transparent 0.12em, transparent 0.3em); mix-blend-mode: multiply; z-index: 2; }
+  #rec { position: absolute; right: 2.2em; top: 1.6em; font-size: 0.8em; letter-spacing: 0.16em; color: #d04030; text-shadow: 0.1em 0.1em 0 #000; }
+  #end p span { display: block; margin-top: 1em; }
 </style>
 </head>
 <body>
@@ -113,13 +116,15 @@
   <canvas id="view" width="426" height="240"></canvas>
   <canvas id="fx" width="213" height="120"></canvas>
   <div id="locker" class="layer"><div class="breath"><span id="breathTxt">HOLD [SPACE] TO HOLD YOUR BREATH</span><div class="bar"><div id="breathBar"></div></div><div style="margin-top:0.8em;color:#6a6658">[E] STEP OUT</div></div></div>
+  <div id="nv"></div>
   <div id="hud" class="layer">
-    <div class="obj" id="obj"><b>WORK ORDER</b><span></span><span class="opt" id="opt"></span></div>
+    <div id="rec"></div>
+    <div class="obj" id="obj"><b>FOREMAN</b><span></span><span class="opt" id="opt"></span></div>
     <div class="hint" id="hint"></div>
     <div class="dot" id="dot"></div>
     <div class="prompt" id="prompt"><kbd>E</kbd><span></span><div class="bar"><div></div></div></div>
     <div class="sub" id="sub"></div>
-    <div class="batt" id="batt"><span></span><span></span><span></span><span></span><span></span><em>R CRANK</em></div>
+    <div class="batt" id="batt"><span></span><span></span><span></span><span></span><span></span><em>NV BATT</em></div>
     <div class="stam" id="stam"><div></div></div>
     <div class="gun" id="gun"></div>
     <div id="toast"></div>
@@ -134,15 +139,15 @@
   <div id="story" class="screen"><canvas id="storyCv" width="320" height="180"></canvas><div class="txt" id="storyTxt"></div><div class="cont" style="margin-top:1em;font-size:0.72em;letter-spacing:0.24em;color:#6a6658">CLICK TO TURN THE PAGE &nbsp;&middot;&nbsp; [ESC] SKIP</div></div>
   <div id="mask" class="layer"></div>
   <div id="card" class="screen"><h2 id="cardT">MONDAY</h2><p id="cardS"></p><div class="cont" style="margin-top:2em;font-size:0.72em;letter-spacing:0.24em;color:#6a6658">[E] CONTINUE</div></div>
-  <div id="choice" class="screen"><h2 style="font-family:Impact,sans-serif;font-weight:normal;font-size:2.4em;letter-spacing:0.12em;margin:0;color:#c8c2b0">61.2 KG</h2><p style="color:#8a8474;letter-spacing:0.14em;font-size:0.9em;margin:1em 0 0">He is exactly what the line is short.</p>
-    <button class="btn" id="c1">[1] TOO LEAN. SEND HIM HOME. WEIGH HIM AGAIN TOMORROW.</button><button class="btn" id="c2" style="border-color:#7a2018;color:#d86a5a">[2] THE LINE IS SHORT TONIGHT.</button></div>
+  <div id="choice" class="screen"><h2 style="font-family:Impact,sans-serif;font-weight:normal;font-size:2.4em;letter-spacing:0.12em;margin:0;color:#c8c2b0">MAKE WEIGHT</h2><p style="color:#8a8474;letter-spacing:0.14em;font-size:0.9em;margin:1em 0 0">It wants sixty-one point two. You, or one that fits.</p>
+    <button class="btn" id="c1">[1] STEP ONTO THE PLATE YOURSELF.</button><button class="btn" id="c2" style="border-color:#7a2018;color:#d86a5a">[2] PULL THE FEED LEVER. HANS IS ON THE PLATE.</button></div>
   <div id="paper" class="screen"><div class="sheet" id="sheet"></div><div class="cont">[E] PUT IT DOWN</div></div>
   <div id="pause" class="screen">
     <h2 id="pauseT">PAUSED</h2>
     <button class="btn" id="resume">RESUME</button>
     <label>MOUSE SENSITIVITY<br><input id="sens" type="range" min="0.3" max="2.5" step="0.05" value="1"></label>
     <label>VOLUME<br><input id="vol" type="range" min="0" max="1" step="0.05" value="0.85"></label>
-    <div class="keys"><b>WASD</b>move<b>SHIFT</b>run<b>C</b>sneak<b>F</b>light<b>R</b>crank<b>E</b>use<b>TAB</b>sketchbook<b>CLICK</b>fire<b>SPACE</b>hold breath</div>
+    <div class="keys"><b>WASD</b>move<b>SHIFT</b>run<b>E</b>use<b>CLICK / V</b>night vision<b>F</b>torch</div>
     <button class="btn" id="restart" style="font-size:0.8em">BACK TO TITLE</button>
   </div>
   <div id="dead" class="screen">
@@ -157,18 +162,18 @@
   </div>
   <div id="title" class="screen show">
     <img class="logo" src="assets/ui/title.png" alt="HANGING WEIGHT">
-    <div class="tag">HANGING WEIGHT &middot; PART TWO &middot; THE FOREMAN</div>
+    <div class="tag">HANGING WEIGHT &middot; PART TWO &middot; FIVE NIGHTS</div>
     <button class="btn" id="start">CLOCK IN</button>
-    <div class="keys"><b>WASD</b>move<b>MOUSE</b>look<b>SHIFT</b>hurry<b>E</b>use<b>F</b>torch</div>
-    <div class="small">The week before Hanging Weight. Headphones recommended. Contains blood, gore, flashing lights and loud noises.<br>Twenty-two years on the rail. You grade what comes down it.</div>
+    <div class="keys"><b>WASD</b>move<b>MOUSE</b>look<b>SHIFT</b>run<b>E</b>use<b>CLICK</b>night vision<b>F</b>torch</div>
+    <div class="small">The week before Hanging Weight. Five nights, two endings. Headphones recommended.<br>Contains blood, gore, flashing lights and loud noises.<div id="seen" style="margin-top:0.6em;color:#8a8474"></div></div>
   </div>
   <div id="load">THAWING&hellip;</div>
 </div></div>
 <script src="lib/three.min.js"></script>
-<script src="js/gfx.js?v=5"></script>
-<script src="js/map.js?v=5"></script>
-<script src="js/audio.js?v=5"></script>
-<script src="js/grader.js?v=5"></script>
-<script src="js/game.js?v=5"></script>
+<script src="js/gfx.js?v=23"></script>
+<script src="js/map.js?v=23"></script>
+<script src="js/audio.js?v=23"></script>
+<script src="js/grader.js?v=23"></script>
+<script src="js/game.js?v=23"></script>
 </body>
 </html>

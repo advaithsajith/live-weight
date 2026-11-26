@@ -1,35 +1,26 @@
-# LIVE WEIGHT (Hanging Weight, part two)
+# Live Weight
 
-**Play it in your browser:** https://advaithsajith.github.io/live-weight/ · Part one: https://advaithsajith.github.io/hanging-weight/
+Part two of the Hanging Weight series, and the prequel. Five nights as Wes Halloran, foreman at Dunmore Provisions, the week he finds out what is in the render line.
 
-The prequel to Hanging Weight. You are Wes Halloran, foreman and grader at Dunmore Provisions,
-in the plant's last week. Same building and engine as part one, played from the other side.
-
-Run it: `python -m http.server 8837 --directory live-weight` (launch config `live-weight`).
-About 10 minutes.
+Play in the browser: https://advaithsajith.github.io/live-weight/
 
 ## Controls
-WASD move, mouse look, Shift hurry, E use (hold where it says HOLD), F torch, 1/2/3 on grading
-cards and at the final choice, Esc pause. A crumb trail leads to each objective.
+WASD move, mouse look, Shift run, E use, click or V camcorder night vision, F torch, Esc pause.
 
-## The three shifts
-1. **Monday, day shift.** Clock in, read head office's notice, grade four hogs in Cooler 2
-   (the fourth weighs 61.2 kg and is not there), radio it in.
-2. **Wednesday, night.** Start the render line alone, check the scale on the kill floor,
-   meet the first night cleaner, and become the voice on his radio.
-3. **Friday, last night.** Put on the apron and the butcher paper (the view narrows to two
-   eye holes), cut the mains, and bring the cleaner to the scale. His torch gives him away;
-   he runs, breaks free once, and hides in lockers (listen for breathing).
-   At the scale you choose: send him home (the loop that is part one) or feed the line.
+## The five nights
+1. **Monday.** Nine men are off sick. Read the absence sheet, meet Hans the night cleaner, and record three rooms of the plant.
+2. **Tuesday.** Three things are not where you filmed them. Find them. Read the scale.
+3. **Wednesday.** The growths only show in night vision. Cut three samples, put them under the glass, and run.
+4. **Thursday.** Try to burn it out. Play back your recordings.
+5. **Friday.** It asks for 61.2 kg: you, or someone who fits.
 
-## Files
-- `js/game.js` is part two's game. `js/gfx.js`, `map.js`, `audio.js`, `grader.js` are copies of part one's engine.
-- `tools/make_cleaner.py` builds the cleaner in Blender using part one's asset helpers.
-- `tools/make_title.py` + `tools/title_crunch.py` make the LIVE WEIGHT title. `tools/bump.py` bumps script versions.
+## Endings
+- **Make Weight** (you give yourself): the good timeline. Continues in Hanging Weight.
+- **The Line Is Fed** (you give Hans): the decline timeline. Continues in Dead Weight.
 
-## Test hooks
-`HW.dbg.startShift(1|2|3)`, `HW.dbg.go(step)` (steps 0-11), `HW.step(seconds)`, `HW.dbg.tp(tx, tz, yaw)`, `HW.dbg.state()`.
+The choice is saved as `hw.live.ending`. The whole series plan is in `SERIES.md`.
 
-Credits: see CREDITS.md (same assets as part one, plus the cleaner model made for this game).
-
-Licence: see LICENSE (view and play only; third-party parts keep their own licences, listed in CREDITS.md).
+## Development
+- Engine files (`js/gfx.js`, `map.js`, `audio.js`, `grader.js`) are copies from Hanging Weight. `js/game.js` is this game. `js/game_v1_three_shifts.js` is the first version, kept for reference and not loaded.
+- Blender assets: `tools/make_cleaner.py` (Hans), `tools/make_shrink.py` then `tools/crunch_shrink.py` (the Shrink), `tools/make_title.py`.
+- Test hooks: `HW.dbg.startNight(1-5)`, `HW.dbg.go(step)`, `HW.dbg.tp(tx, tz, yaw)`, `HW.dbg.setNV(bool)`, `HW.dbg.choose(true|false)`, `HW.dbg.state()`, `HW.step(seconds)`. Set `HW.dbg.S.nolock = true` where pointer lock is unavailable.
