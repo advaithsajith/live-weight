@@ -208,7 +208,7 @@
     if (d < 1.0) return caught();
     if ((Cr.grace -= dt) <= 0) {
       Cr.thinkT -= dt; if (Cr.thinkT <= 0) { Cr.thinkT = 0.25; bfs(tileOf(P.x), tileOf(P.z), dC); const tx = tileOf(Cr.x), tz = tileOf(Cr.z), here = dC[tz * W + tx]; let b = null; for (const [ax, az] of N4) { const j = (tz + az) * W + tx + ax; if (M.inb(tx + ax, tz + az) && dC[j] >= 0 && (here < 0 || dC[j] < here)) { b = [tx + ax, tz + az]; break; } } if (here === 0) { Cr.nx = P.x; Cr.nz = P.z; } else if (b) { Cr.nx = c(b[0]); Cr.nz = c(b[1]); } }
-      const mx = Cr.nx - Cr.x, mz = Cr.nz - Cr.z, ml = Math.hypot(mx, mz); if (ml > 0.05) { const st = Math.min(ml, 3.9 * dt); Cr.x += mx / ml * st; Cr.z += mz / ml * st; Cr.yaw = Math.atan2(mx, mz); }
+      const mx = Cr.nx - Cr.x, mz = Cr.nz - Cr.z, ml = Math.hypot(mx, mz); if (ml > 0.05) { const st = Math.min(ml, 4.25 * dt); Cr.x += mx / ml * st; Cr.z += mz / ml * st; Cr.yaw = Math.atan2(mx, mz); }
       const dr = M.doorAt[M.idx(tileOf(Cr.nx), tileOf(Cr.nz))]; if (dr && dr.open < 1) dr.open = dr.want = 1;
       Cr.sT = (Cr.sT || 0) - dt; if (Cr.sT <= 0) { Cr.sT = 0.3; const pn = pan(Cr.x, Cr.z); A.squelch(0.5 * pn.gain * pn.gain); }
     }

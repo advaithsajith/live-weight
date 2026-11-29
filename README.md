@@ -24,3 +24,6 @@ The choice is saved as `hw.live.ending`. The whole series plan is in `SERIES.md`
 - Engine files (`js/gfx.js`, `map.js`, `audio.js`, `grader.js`) are copies from Hanging Weight. `js/game.js` is this game. `js/game_v1_three_shifts.js` is the first version, kept for reference and not loaded.
 - Blender assets: `tools/make_cleaner.py` (Hans), `tools/make_shrink.py` then `tools/crunch_shrink.py` (the Shrink), `tools/make_title.py`.
 - Test hooks: `HW.dbg.startNight(1-5)`, `HW.dbg.go(step)`, `HW.dbg.tp(tx, tz, yaw)`, `HW.dbg.setNV(bool)`, `HW.dbg.choose(true|false)`, `HW.dbg.state()`, `HW.step(seconds)`. Set `HW.dbg.S.nolock = true` where pointer lock is unavailable.
+
+## Windows download
+`LiveWeight-win64.exe` on the [releases page](https://github.com/advaithsajith/live-weight/releases) runs the same game in its own window. It needs Microsoft Edge or Chrome, installs nothing, and is not code-signed, so Windows SmartScreen will ask before the first run.
